@@ -34,7 +34,7 @@ export const AmpIllumina = (props) => {
   }
 
   const setRadioOption = (inForm, name) => {
-    console.log('setRadioOption', inForm, name)
+    //console.log('setRadioOption', inForm, name)
     form.inputs[name].value = inForm.option
     form.inputs[name].display = inForm.display
     setDoValidation(doValidation + 1)
@@ -200,38 +200,6 @@ export const AmpIllumina = (props) => {
               />
               <br></br>
               <TextInput
-                name={'group'}
-                setParams={setTextInput}
-                text={workflows[workflowName].inputs['group'].text}
-                tooltip={workflows[workflowName].inputs['group'].tooltip}
-                tooltipClickable={true}
-                defaultValue={workflows[workflowName].inputs['group']['textInput'].defaultValue}
-                placeholder={workflows[workflowName].inputs['group']['textInput'].placeholder}
-                isOptional={workflows[workflowName].inputs['group']['textInput'].isOptional}
-                errMessage={'Required'}
-                showErrorTooltip={true}
-              />
-              <br></br>
-              <TextInput
-                name={'samples_column'}
-                setParams={setTextInput}
-                text={workflows[workflowName].inputs['samples_column'].text}
-                tooltip={workflows[workflowName].inputs['samples_column'].tooltip}
-                tooltipClickable={true}
-                defaultValue={
-                  workflows[workflowName].inputs['samples_column']['textInput'].defaultValue
-                }
-                placeholder={
-                  workflows[workflowName].inputs['samples_column']['textInput'].placeholder
-                }
-                isOptional={
-                  workflows[workflowName].inputs['samples_column']['textInput'].isOptional
-                }
-                errMessage={'Required'}
-                showErrorTooltip={true}
-              />
-              <br></br>
-              <TextInput
                 name={'F_primer'}
                 setParams={setTextInput}
                 text={workflows[workflowName].inputs['F_primer'].text}
@@ -272,31 +240,15 @@ export const AmpIllumina = (props) => {
             defaultValue={form.inputs['target_region'].value}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'trim_primers'}
             name={'trim_primers'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['trim_primers'].text}
             tooltip={workflows[workflowName].inputs['trim_primers'].tooltip}
-            options={workflows[workflowName].inputs['trim_primers'].options}
-            defaultValue={form.inputs['trim_primers'].value}
-          />
-          <br></br>
-          <OptionSelector
-            name={'primers_linked'}
-            setParams={setOption}
-            text={workflows[workflowName].inputs['primers_linked'].text}
-            tooltip={workflows[workflowName].inputs['primers_linked'].tooltip}
-            options={workflows[workflowName].inputs['primers_linked'].options}
-            defaultValue={form.inputs['primers_linked'].value}
-          />
-          <br></br>
-          <OptionSelector
-            name={'anchored_primers'}
-            setParams={setOption}
-            text={workflows[workflowName].inputs['anchored_primers'].text}
-            tooltip={workflows[workflowName].inputs['anchored_primers'].tooltip}
-            options={workflows[workflowName].inputs['anchored_primers'].options}
-            defaultValue={form.inputs['anchored_primers'].value}
+            defaultValue={workflows[workflowName].inputs['trim_primers']['switcher'].defaultValue}
+            trueText={workflows[workflowName].inputs['trim_primers']['switcher'].trueText}
+            falseText={workflows[workflowName].inputs['trim_primers']['switcher'].falseText}
           />
           <br></br>
           <RangeInput
@@ -312,13 +264,17 @@ export const AmpIllumina = (props) => {
             step={workflows[workflowName].inputs['min_cutadapt_len']['rangeInput'].step}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'discard_untrimmed'}
             name={'discard_untrimmed'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['discard_untrimmed'].text}
             tooltip={workflows[workflowName].inputs['discard_untrimmed'].tooltip}
-            options={workflows[workflowName].inputs['discard_untrimmed'].options}
-            defaultValue={form.inputs['discard_untrimmed'].value}
+            defaultValue={
+              workflows[workflowName].inputs['discard_untrimmed']['switcher'].defaultValue
+            }
+            trueText={workflows[workflowName].inputs['discard_untrimmed']['switcher'].trueText}
+            falseText={workflows[workflowName].inputs['discard_untrimmed']['switcher'].falseText}
           />
           <br></br>
           <RangeInput
@@ -366,85 +322,12 @@ export const AmpIllumina = (props) => {
           />
           <br></br>
           <OptionSelector
-            name={'concatenate_reads_only'}
+            name={'force_single_end'}
             setParams={setOption}
-            text={workflows[workflowName].inputs['concatenate_reads_only'].text}
-            tooltip={workflows[workflowName].inputs['concatenate_reads_only'].tooltip}
-            options={workflows[workflowName].inputs['concatenate_reads_only'].options}
-            defaultValue={form.inputs['concatenate_reads_only'].value}
-          />
-          <br></br>
-          <IntegerInput
-            name={'rarefaction_depth'}
-            setParams={setIntegerInput}
-            text={workflows[workflowName].inputs['rarefaction_depth'].text}
-            tooltip={workflows[workflowName].inputs['rarefaction_depth'].tooltip}
-            defaultValue={
-              workflows[workflowName].inputs['rarefaction_depth']['integerInput'].defaultValue
-            }
-            min={workflows[workflowName].inputs['rarefaction_depth']['integerInput'].min}
-            max={workflows[workflowName].inputs['rarefaction_depth']['integerInput'].max}
-            errMessage={validInputs['rarefaction_depth'].error}
-            showErrorTooltip={true}
-          />
-          <br></br>
-          <OptionSelector
-            name={'diff_abund_method'}
-            setParams={setOption}
-            text={workflows[workflowName].inputs['diff_abund_method'].text}
-            tooltip={workflows[workflowName].inputs['diff_abund_method'].tooltip}
-            options={workflows[workflowName].inputs['diff_abund_method'].options}
-            defaultValue={form.inputs['diff_abund_method'].value}
-          />
-          <br></br>
-          <Switcher
-            id={'remove_struc_zeros'}
-            name={'remove_struc_zeros'}
-            setParams={setSwitcher}
-            text={workflows[workflowName].inputs['remove_struc_zeros'].text}
-            tooltip={workflows[workflowName].inputs['remove_struc_zeros'].tooltip}
-            defaultValue={
-              workflows[workflowName].inputs['remove_struc_zeros']['switcher'].defaultValue
-            }
-            trueText={workflows[workflowName].inputs['remove_struc_zeros']['switcher'].trueText}
-            falseText={workflows[workflowName].inputs['remove_struc_zeros']['switcher'].falseText}
-          />
-          <br></br>
-          <Switcher
-            id={'remove_rare'}
-            name={'remove_rare'}
-            setParams={setSwitcher}
-            text={workflows[workflowName].inputs['remove_rare'].text}
-            tooltip={workflows[workflowName].inputs['remove_rare'].tooltip}
-            defaultValue={workflows[workflowName].inputs['remove_rare']['switcher'].defaultValue}
-            trueText={workflows[workflowName].inputs['remove_rare']['switcher'].trueText}
-            falseText={workflows[workflowName].inputs['remove_rare']['switcher'].falseText}
-          />
-          <br></br>
-          <RangeInput
-            name={'prevalence_cutoff'}
-            setParams={setRangeInput}
-            text={workflows[workflowName].inputs['prevalence_cutoff'].text}
-            tooltip={workflows[workflowName].inputs['prevalence_cutoff'].tooltip}
-            defaultValue={
-              workflows[workflowName].inputs['prevalence_cutoff']['rangeInput'].defaultValue
-            }
-            min={workflows[workflowName].inputs['prevalence_cutoff']['rangeInput'].min}
-            max={workflows[workflowName].inputs['prevalence_cutoff']['rangeInput'].max}
-            step={workflows[workflowName].inputs['prevalence_cutoff']['rangeInput'].step}
-          />
-          <br></br>
-          <RangeInput
-            name={'library_cutoff'}
-            setParams={setRangeInput}
-            text={workflows[workflowName].inputs['library_cutoff'].text}
-            tooltip={workflows[workflowName].inputs['library_cutoff'].tooltip}
-            defaultValue={
-              workflows[workflowName].inputs['library_cutoff']['rangeInput'].defaultValue
-            }
-            min={workflows[workflowName].inputs['library_cutoff']['rangeInput'].min}
-            max={workflows[workflowName].inputs['library_cutoff']['rangeInput'].max}
-            step={workflows[workflowName].inputs['library_cutoff']['rangeInput'].step}
+            text={workflows[workflowName].inputs['force_single_end'].text}
+            tooltip={workflows[workflowName].inputs['force_single_end'].tooltip}
+            options={workflows[workflowName].inputs['force_single_end'].options}
+            defaultValue={form.inputs['force_single_end'].value}
           />
           <br></br>
         </CardBody>
