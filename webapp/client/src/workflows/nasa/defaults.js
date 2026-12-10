@@ -92,6 +92,32 @@ export const workflows = {
           defaultValue: '',
         },
       },
+      group: {
+        text: 'Group Column',
+        tooltip:
+          'Column name in input CSV file containing groups to be compared (type: string, default: "groups")',
+        value: 'groups',
+        textInput: {
+          placeholder: '(Required) default: "groups"',
+          showError: true,
+          isOptional: false,
+          showErrorTooltip: true,
+          defaultValue: 'groups',
+        },
+      },
+      samples_column: {
+        text: 'Sample Column',
+        tooltip:
+          'Column name in input CSV file containing sample names (type: string, default: "sample_id")',
+        value: 'sample_id',
+        textInput: {
+          placeholder: '(Required) default: "sample_id"',
+          showError: true,
+          isOptional: false,
+          showErrorTooltip: true,
+          defaultValue: 'sample_id',
+        },
+      },
       target_region: {
         text: 'Target Region',
         tooltip:
@@ -107,6 +133,27 @@ export const workflows = {
       trim_primers: {
         text: 'Trim Primers',
         tooltip: 'Whether primers should be trimmed (type: boolean, default: true)',
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
+      },
+      primers_linked: {
+        text: 'Primers Linked',
+        tooltip: `Whether forward and reverse primers are linked (type: boolean, default: true). Change this to “FALSE” if the reads are shorter than the amplicon such that only one primer appears in each read, or if you want to keep reads that only contain the 5’ primer.`,
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
+      },
+      anchored_primers: {
+        text: 'Anchor Primers',
+        tooltip:
+          'Whether primers are anchored at the start of reads (type: boolean, default: true). Change this to “FALSE” if the primers are expected to appear somewhere other than the start of the reads.',
         value: true,
         switcher: {
           trueText: 'TRUE',
@@ -184,6 +231,86 @@ export const workflows = {
           step: 1,
         },
       },
+      concatenate_reads_only: {
+        text: 'Concatenate Reads Only',
+        tooltip:
+          'Whether to concatenate paired reads end-to-end instead of merging based on overlapping regions (type: boolean, default: false)',
+        value: false,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: false,
+        },
+      },
+      rarefaction_depth: {
+        text: 'Rarefaction Depth',
+        tooltip:
+          'The minimum desired sample rarefaction depth for beta diversity analysis (type: integer, default: 500, range: 0 - 10000)',
+        value: 500,
+        integerInput: {
+          defaultValue: 500,
+          min: 0,
+          max: 10000,
+        },
+      },
+      diff_abund_method: {
+        text: 'Differential abundance Method',
+        tooltip: 'Differential abundance testing method to use (type: string, default: "all")',
+        value: 'all',
+        display: 'all',
+        options: [
+          { text: 'all', value: 'all' },
+          { text: 'ancombc1', value: 'ancombc1' },
+          { text: 'ancombc2', value: 'ancombc2' },
+          { text: 'deseq2', value: 'deseq2' },
+        ],
+      },
+      remove_struc_zeros: {
+        text: 'Remove Structural Zeros',
+        tooltip:
+          'Whether to remove structural zeros when running ANCOMBC (type: boolean, default: false)',
+        value: false,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: false,
+        },
+      },
+      remove_rare: {
+        text: 'Remove Rare',
+        tooltip:
+          ' Whether to filter out rare features and samples with low library sizes. Set this to true if using prevalence_cutoff or library_cutoff (type: boolean, default: false)',
+        value: false,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: false,
+        },
+      },
+      prevalence_cutoff: {
+        text: 'Prevalence Cutoff',
+        tooltip:
+          'Taxa with prevalence below this fraction will be excluded (type: float, default: 0)',
+        value: 0,
+        rangeInput: {
+          defaultValue: 0,
+          min: 0,
+          max: 1,
+          step: 0.01,
+        },
+      },
+      library_cutoff: {
+        text: 'Library Cutoff',
+        tooltip:
+          'Samples with library sizes below this threshold will be excluded (type: integer, default: 0)',
+        value: 0,
+        rangeInput: {
+          defaultValue: 0,
+          min: 0,
+          max: 300,
+          step: 1,
+        },
+      },
       force_single_end: {
         text: 'Force Single-End',
         tooltip:
@@ -203,6 +330,18 @@ export const workflows = {
       accession: {
         isValid: false,
         error: 'Assession input error. Must be OSD or GLDS accession number',
+      },
+      rarefaction_depth: {
+        isValid: true,
+        error: 'Rarefaction Depth input error. Must be an integer. Range: 0 - 10000',
+      },
+      group: {
+        isValid: true,
+        error: 'Group Column input error. Must be a valid column name in the runsheet CSV',
+      },
+      samples_column: {
+        isValid: true,
+        error: 'Sample Column input error. Must be a valid column name in the runsheet CSV',
       },
       F_primer: {
         isValid: true,
