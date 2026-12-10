@@ -16,7 +16,7 @@ params {
 
     // Mandatory parameters 
     target_region = <% if(typeof target_region !== 'undefined') { %>"<%= target_region %>"<% } else { %>"16S"<%} %> // "16S", "18S", "ITS"
-    trim_primers  = <% if(typeof trim_primers !== 'undefined' && trim_primers == "FALSE") { %>false<% } else { %>true<%} %> // "TRUE" or "FALSE"
+    trim_primers  = <% if(typeof trim_primers !== 'undefined') { %><%= trim_primers %><% } else { %>true<%} %> // true/false
 
     // Input options
     //Mandatory parameters if using GLDS or OSD accession as input
@@ -32,13 +32,13 @@ params {
 
     // Debugging input options
     limit_samples_to = null
-    force_single_end = null
+    force_single_end = <% if(typeof force_single_end !== 'undefined') { %>"<%= force_single_end %>"<% } else { %>null<%} %>
     
     // Cutadapt parameters
     min_cutadapt_len    = <% if(typeof min_cutadapt_len !== 'undefined') { %><%= min_cutadapt_len %><% } else { %>130<%} %>
-    primers_linked      = <% if(typeof primers_linked !== 'undefined' && primers_linked=="FALSE") { %>false<% } else { %>true<%} %>
-    discard_untrimmed   = <% if(typeof discard_untrimmed !== 'undefined' && discard_untrimmed=="FALSE") { %>false<% } else { %>true<%} %>
-    anchored_primers    = <% if(typeof anchored_primers !== 'undefined' && discard_untrimmed=="FALSE") { %>false<% } else { %>true<%} %>
+    primers_linked      = <% if(typeof primers_linked !== 'undefined') { %><%= primers_linked %><% } else { %>true<%} %>
+    discard_untrimmed   = <% if(typeof discard_untrimmed !== 'undefined') { %><%= discard_untrimmed %><% } else { %>true<%} %>
+    anchored_primers    = <% if(typeof anchored_primers !== 'undefined') { %><%= anchored_primers %><% } else { %>true<%} %>
     F_primer            = <% if(typeof F_primer !== 'undefined' && F_primer !== "") { %>"<%= F_primer %>"<% } else { %>null<%} %>
     R_primer            = <% if(typeof R_primer !== 'undefined' && R_primer !== "") { %>"<%= R_primer %>"<% } else { %>null<%} %>
 
@@ -47,7 +47,7 @@ params {
     right_trunc    = <% if(typeof right_trunc !== 'undefined') { %><%= right_trunc %><% } else { %>0<%} %>
     left_maxEE     = <% if(typeof left_maxEE !== 'undefined') { %><%= left_maxEE %><% } else { %>1<%} %>
     right_maxEE    = <% if(typeof right_maxEE !== 'undefined') { %><%= right_maxEE %><% } else { %>1<%} %>
-    concatenate_reads_only = <% if(typeof concatenate_reads_only !== 'undefined' && concatenate_reads_only=="TRUE") { %>true<% } else { %>false<%} %>
+    concatenate_reads_only = <% if(typeof concatenate_reads_only !== 'undefined') { %><%= concatenate_reads_only %><%  } else { %>false<%} %>
 
     // Minimum desired sample rarefaction depth for diversity analysis
     rarefaction_depth  =  <% if(typeof rarefaction_depth !== 'undefined') { %><%= rarefaction_depth %><% } else { %>500<%} %>
