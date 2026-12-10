@@ -33,7 +33,9 @@ export const workflows = {
       },
       accession: {
         text: 'Accession',
-        tooltip: 'Specify the OSD number of the dataset you want to analyze, e.g. “OSD-267”',
+        tooltip: `The OSD or GLDS accession number specifying the <a style="color:yellow;" href="https://osdr.nasa.gov/bio/repo/search?q=&data_source=cgene,alsda,esa&data_type=study" target="_blank" rel="noreferrer" >OSDR</a> dataset
+        to process, e.g. OSD-487 or GLDS-487 (type: string, default: null)
+          <br/><span style="font-style: italic; font-size: 0.8rem;">Note: Not all datasets have the same OSD and GLDS number, so make sure the correct OSD or GLDS number is specified.</span>`,
         value: '',
         textInput: {
           placeholder: '(Required) OSD or GLDS accession number',
@@ -62,98 +64,6 @@ export const workflows = {
           cleanupInput: false,
         },
       },
-      group: {
-        text: 'Group Column',
-        tooltip:
-          'Column name in input CSV file containing groups to be compared (type: string, default: "groups")',
-        value: 'groups',
-        textInput: {
-          placeholder: '(Required) default: "groups"',
-          showError: true,
-          isOptional: false,
-          showErrorTooltip: true,
-          defaultValue: 'groups',
-        },
-      },
-      samples_column: {
-        text: 'Sample Column',
-        tooltip:
-          'Column name in input CSV file containing sample names (type: string, default: "sample_id")',
-        value: 'sample_id',
-        textInput: {
-          placeholder: '(Required) default: "sample_id"',
-          showError: true,
-          isOptional: false,
-          showErrorTooltip: true,
-          defaultValue: 'sample_id',
-        },
-      },
-      target_region: {
-        text: 'Target Region',
-        tooltip:
-          ' Specifies the amplicon target region to be analyzed. This determines which reference database is used for taxonomic classification, and it is used to select the appropriate dataset from an OSD study when multiple options are available.',
-        value: '16S',
-        display: '16S',
-        options: [
-          { text: '16S', value: '16S' },
-          { text: '18S', value: '18S' },
-          { text: 'ITS', value: 'ITS' },
-        ],
-      },
-      trim_primers: {
-        text: 'Trim Primers',
-        tooltip: 'Whether primers should be trimmed (type: boolean, default: true)',
-        value: true,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: true,
-        },
-      },
-      primers_linked: {
-        text: 'Primers Linked',
-        tooltip: `Whether forward and reverse primers are linked (type: boolean, default: true). Change this to “FALSE” if the reads are shorter than the amplicon such that only one primer appears in each read, or if you want to keep reads that only contain the 5’ primer.`,
-        value: true,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: true,
-        },
-      },
-      anchored_primers: {
-        text: 'Anchor Primers',
-        tooltip:
-          'Whether primers are anchored at the start of reads (type: boolean, default: true). Change this to “FALSE” if the primers are expected to appear somewhere other than the start of the reads.',
-        value: true,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: true,
-        },
-      },
-      min_cutadapt_len: {
-        text: 'Minimum Cutadapt Length',
-        tooltip:
-          'Minimum length of reads to keep after Cutadapt trimming (type: integer, default: 130)',
-        value: 130,
-        rangeInput: {
-          defaultValue: 130,
-          min: 0,
-          max: 500,
-          step: 1,
-        },
-      },
-      discard_untrimmed: {
-        text: 'Discard Untrimmed',
-        tooltip:
-          'Whether to discard untrimmed reads (type: boolean, default: true). If input data were already trimmed, change to “FALSE”.',
-        value: true,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: true,
-        },
-      },
       F_primer: {
         text: 'Forward primer',
         tooltip: `Forward primer sequence (type: string). If processing an OSD dataset,
@@ -180,6 +90,50 @@ export const workflows = {
           isOptional: false,
           showErrorTooltip: true,
           defaultValue: '',
+        },
+      },
+      target_region: {
+        text: 'Target Region',
+        tooltip:
+          'Specifies the amplicon target region to be analyzed (type: string, options: 16S, 18S, or ITS, default: 16S)',
+        value: '16S',
+        display: '16S',
+        options: [
+          { text: '16S', value: '16S' },
+          { text: '18S', value: '18S' },
+          { text: 'ITS', value: 'ITS' },
+        ],
+      },
+      trim_primers: {
+        text: 'Trim Primers',
+        tooltip: 'Whether primers should be trimmed (type: boolean, default: true)',
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
+      },
+      min_cutadapt_len: {
+        text: 'Minimum Cutadapt Length',
+        tooltip:
+          'Minimum length of reads to keep after Cutadapt trimming (type: integer, default: 130)',
+        value: 130,
+        rangeInput: {
+          defaultValue: 130,
+          min: 0,
+          max: 500,
+          step: 1,
+        },
+      },
+      discard_untrimmed: {
+        text: 'Discard Untrimmed',
+        tooltip: 'Whether to discard untrimmed reads (type: boolean, default: true)',
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
         },
       },
       left_trunc: {
@@ -230,86 +184,6 @@ export const workflows = {
           step: 1,
         },
       },
-      concatenate_reads_only: {
-        text: 'Concatenate Reads Only',
-        tooltip:
-          'Whether to concatenate paired reads end-to-end instead of merging based on overlapping regions (type: string, default: "FALSE")',
-        value: false,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: false,
-        },
-      },
-      rarefaction_depth: {
-        text: 'Rarefaction Depth',
-        tooltip:
-          'The minimum desired sample rarefaction depth for beta diversity analysis (type: integer, default: 500, range: 0 - 10000)',
-        value: 500,
-        integerInput: {
-          defaultValue: 500,
-          min: 0,
-          max: 10000,
-        },
-      },
-      diff_abund_method: {
-        text: 'Differential abundance Method',
-        tooltip: 'Differential abundance testing method to use (type: string, default: "all")',
-        value: 'all',
-        display: 'all',
-        options: [
-          { text: 'all', value: 'all' },
-          { text: 'ancombc1', value: 'ancombc1' },
-          { text: 'ancombc2', value: 'ancombc2' },
-          { text: 'deseq2', value: 'deseq2' },
-        ],
-      },
-      remove_struc_zeros: {
-        text: 'Remove Structural Zeros',
-        tooltip:
-          'Whether to remove structural zeros when running ANCOMBC (type: boolean, default: false)',
-        value: false,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: false,
-        },
-      },
-      remove_rare: {
-        text: 'Remove Rare',
-        tooltip:
-          ' Whether to filter out rare features and samples with low library sizes. Set this to true if using prevalence_cutoff or library_cutoff (type: boolean, default: false)',
-        value: false,
-        switcher: {
-          trueText: 'TRUE',
-          falseText: 'FALSE',
-          defaultValue: false,
-        },
-      },
-      prevalence_cutoff: {
-        text: 'Prevalence Cutoff',
-        tooltip:
-          'Taxa with prevalence below this fraction will be excluded (type: float, default: 0)',
-        value: 0,
-        rangeInput: {
-          defaultValue: 0,
-          min: 0,
-          max: 1,
-          step: 0.01,
-        },
-      },
-      library_cutoff: {
-        text: 'Library Cutoff',
-        tooltip:
-          'Samples with library sizes below this threshold will be excluded (type: integer, default: 0)',
-        value: 0,
-        rangeInput: {
-          defaultValue: 0,
-          min: 0,
-          max: 300,
-          step: 1,
-        },
-      },
       force_single_end: {
         text: 'Force Single-End',
         tooltip:
@@ -329,18 +203,6 @@ export const workflows = {
       accession: {
         isValid: false,
         error: 'Assession input error. Must be OSD or GLDS accession number',
-      },
-      rarefaction_depth: {
-        isValid: true,
-        error: 'Rarefaction Depth input error. Must be an integer. Range: 0 - 10000',
-      },
-      group: {
-        isValid: true,
-        error: 'Group Column input error. Must be a valid column name in the runsheet CSV',
-      },
-      samples_column: {
-        isValid: true,
-        error: 'Sample Column input error. Must be a valid column name in the runsheet CSV',
       },
       F_primer: {
         isValid: true,
