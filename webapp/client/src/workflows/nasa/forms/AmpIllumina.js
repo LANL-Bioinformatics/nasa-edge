@@ -105,7 +105,11 @@ export const AmpIllumina = (props) => {
     Object.keys(validInputs).forEach((key) => {
       if (
         form.inputs.start_input.value === 'accession' &&
-        (key === 'input_file' || key === 'F_primer' || key === 'R_primer')
+        (key === 'input_file' ||
+          key === 'F_primer' ||
+          key === 'R_primer' ||
+          key === 'group' ||
+          key === 'samples_column')
       ) {
         // skip file input validation if start_input is accession
       } else if (form.inputs.start_input.value === 'input_file' && key === 'accession') {
@@ -319,6 +323,15 @@ export const AmpIllumina = (props) => {
             min={workflows[workflowName].inputs['right_maxEE']['rangeInput'].min}
             max={workflows[workflowName].inputs['right_maxEE']['rangeInput'].max}
             step={workflows[workflowName].inputs['right_maxEE']['rangeInput'].step}
+          />
+          <br></br>
+          <OptionSelector
+            name={'force_single_end'}
+            setParams={setOption}
+            text={workflows[workflowName].inputs['force_single_end'].text}
+            tooltip={workflows[workflowName].inputs['force_single_end'].tooltip}
+            options={workflows[workflowName].inputs['force_single_end'].options}
+            defaultValue={form.inputs['force_single_end'].value}
           />
           <br></br>
           <OptionSelector
