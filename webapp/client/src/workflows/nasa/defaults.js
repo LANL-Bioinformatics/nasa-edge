@@ -102,35 +102,34 @@ export const workflows = {
       },
       trim_primers: {
         text: 'Trim Primers',
-        tooltip:
-          'Whether primers should be trimmed (type: string, default: "TRUE"). If input data already has primers removed, change to “FALSE”.',
-        value: 'TRUE',
-        display: 'TRUE',
-        options: [
-          { text: 'TRUE', value: 'TRUE' },
-          { text: 'FALSE', value: 'FALSE' },
-        ],
+        tooltip: 'Whether primers should be trimmed (type: boolean, default: true)',
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
       },
       primers_linked: {
         text: 'Primers Linked',
-        tooltip: `Whether forward and reverse primers are linked (type: string, default: "TRUE"). Change this to “FALSE” if the reads are shorter than the amplicon such that only one primer appears in each read, or if you want to keep reads that only contain the 5’ primer.`,
-        value: 'TRUE',
-        display: 'TRUE',
-        options: [
-          { text: 'TRUE', value: 'TRUE' },
-          { text: 'FALSE', value: 'FALSE' },
-        ],
+        tooltip: `Whether forward and reverse primers are linked (type: boolean, default: true). Change this to “FALSE” if the reads are shorter than the amplicon such that only one primer appears in each read, or if you want to keep reads that only contain the 5’ primer.`,
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
       },
       anchored_primers: {
         text: 'Anchor Primers',
         tooltip:
-          'Whether primers are anchored at the start of reads (type: string, default: "TRUE"). Change this to “FALSE” if the primers are expected to appear somewhere other than the start of the reads.',
-        value: 'TRUE',
-        display: 'TRUE',
-        options: [
-          { text: 'TRUE', value: 'TRUE' },
-          { text: 'FALSE', value: 'FALSE' },
-        ],
+          'Whether primers are anchored at the start of reads (type: boolean, default: true). Change this to “FALSE” if the primers are expected to appear somewhere other than the start of the reads.',
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
       },
       min_cutadapt_len: {
         text: 'Minimum Cutadapt Length',
@@ -147,13 +146,13 @@ export const workflows = {
       discard_untrimmed: {
         text: 'Discard Untrimmed',
         tooltip:
-          'Whether to discard untrimmed reads (type: string, default: "TRUE"). If input data were already trimmed, change to “FALSE”.',
-        value: 'TRUE',
-        display: 'TRUE',
-        options: [
-          { text: 'TRUE', value: 'TRUE' },
-          { text: 'FALSE', value: 'FALSE' },
-        ],
+          'Whether to discard untrimmed reads (type: boolean, default: true). If input data were already trimmed, change to “FALSE”.',
+        value: true,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: true,
+        },
       },
       F_primer: {
         text: 'Forward primer',
@@ -235,12 +234,12 @@ export const workflows = {
         text: 'Concatenate Reads Only',
         tooltip:
           'Whether to concatenate paired reads end-to-end instead of merging based on overlapping regions (type: string, default: "FALSE")',
-        value: 'FALSE',
-        display: 'FALSE',
-        options: [
-          { text: 'TRUE', value: 'TRUE' },
-          { text: 'FALSE', value: 'FALSE' },
-        ],
+        value: false,
+        switcher: {
+          trueText: 'TRUE',
+          falseText: 'FALSE',
+          defaultValue: false,
+        },
       },
       rarefaction_depth: {
         text: 'Rarefaction Depth',
@@ -271,8 +270,8 @@ export const workflows = {
           'Whether to remove structural zeros when running ANCOMBC (type: boolean, default: false)',
         value: false,
         switcher: {
-          trueText: 'true',
-          falseText: 'false',
+          trueText: 'TRUE',
+          falseText: 'FALSE',
           defaultValue: false,
         },
       },
@@ -282,8 +281,8 @@ export const workflows = {
           ' Whether to filter out rare features and samples with low library sizes. Set this to true if using prevalence_cutoff or library_cutoff (type: boolean, default: false)',
         value: false,
         switcher: {
-          trueText: 'true',
-          falseText: 'false',
+          trueText: 'TRUE',
+          falseText: 'FALSE',
           defaultValue: false,
         },
       },
@@ -310,6 +309,18 @@ export const workflows = {
           max: 300,
           step: 1,
         },
+      },
+      force_single_end: {
+        text: 'Force Single-End',
+        tooltip:
+          'Force single-end mode by specifying which read to use (type: string, options: "R1" or "R2", default: null)',
+        value: null,
+        display: null,
+        options: [
+          { text: 'None', value: null },
+          { text: 'R1', value: 'R1' },
+          { text: 'R2', value: 'R2' },
+        ],
       },
     },
     // only for input with validation method

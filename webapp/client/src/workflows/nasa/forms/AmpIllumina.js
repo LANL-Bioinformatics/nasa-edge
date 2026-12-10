@@ -105,7 +105,11 @@ export const AmpIllumina = (props) => {
     Object.keys(validInputs).forEach((key) => {
       if (
         form.inputs.start_input.value === 'accession' &&
-        (key === 'input_file' || key === 'F_primer' || key === 'R_primer')
+        (key === 'input_file' ||
+          key === 'F_primer' ||
+          key === 'R_primer' ||
+          key === 'group' ||
+          key === 'samples_column')
       ) {
         // skip file input validation if start_input is accession
       } else if (form.inputs.start_input.value === 'input_file' && key === 'accession') {
@@ -272,31 +276,39 @@ export const AmpIllumina = (props) => {
             defaultValue={form.inputs['target_region'].value}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'trim_primers'}
             name={'trim_primers'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['trim_primers'].text}
             tooltip={workflows[workflowName].inputs['trim_primers'].tooltip}
-            options={workflows[workflowName].inputs['trim_primers'].options}
-            defaultValue={form.inputs['trim_primers'].value}
+            defaultValue={workflows[workflowName].inputs['trim_primers']['switcher'].defaultValue}
+            trueText={workflows[workflowName].inputs['trim_primers']['switcher'].trueText}
+            falseText={workflows[workflowName].inputs['trim_primers']['switcher'].falseText}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'primers_linked'}
             name={'primers_linked'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['primers_linked'].text}
             tooltip={workflows[workflowName].inputs['primers_linked'].tooltip}
-            options={workflows[workflowName].inputs['primers_linked'].options}
-            defaultValue={form.inputs['primers_linked'].value}
+            defaultValue={workflows[workflowName].inputs['primers_linked']['switcher'].defaultValue}
+            trueText={workflows[workflowName].inputs['primers_linked']['switcher'].trueText}
+            falseText={workflows[workflowName].inputs['primers_linked']['switcher'].falseText}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'anchored_primers'}
             name={'anchored_primers'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['anchored_primers'].text}
             tooltip={workflows[workflowName].inputs['anchored_primers'].tooltip}
-            options={workflows[workflowName].inputs['anchored_primers'].options}
-            defaultValue={form.inputs['anchored_primers'].value}
+            defaultValue={
+              workflows[workflowName].inputs['anchored_primers']['switcher'].defaultValue
+            }
+            trueText={workflows[workflowName].inputs['anchored_primers']['switcher'].trueText}
+            falseText={workflows[workflowName].inputs['anchored_primers']['switcher'].falseText}
           />
           <br></br>
           <RangeInput
@@ -312,13 +324,17 @@ export const AmpIllumina = (props) => {
             step={workflows[workflowName].inputs['min_cutadapt_len']['rangeInput'].step}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'discard_untrimmed'}
             name={'discard_untrimmed'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['discard_untrimmed'].text}
             tooltip={workflows[workflowName].inputs['discard_untrimmed'].tooltip}
-            options={workflows[workflowName].inputs['discard_untrimmed'].options}
-            defaultValue={form.inputs['discard_untrimmed'].value}
+            defaultValue={
+              workflows[workflowName].inputs['discard_untrimmed']['switcher'].defaultValue
+            }
+            trueText={workflows[workflowName].inputs['discard_untrimmed']['switcher'].trueText}
+            falseText={workflows[workflowName].inputs['discard_untrimmed']['switcher'].falseText}
           />
           <br></br>
           <RangeInput
@@ -365,13 +381,19 @@ export const AmpIllumina = (props) => {
             step={workflows[workflowName].inputs['right_maxEE']['rangeInput'].step}
           />
           <br></br>
-          <OptionSelector
+          <Switcher
+            id={'concatenate_reads_only'}
             name={'concatenate_reads_only'}
-            setParams={setOption}
+            setParams={setSwitcher}
             text={workflows[workflowName].inputs['concatenate_reads_only'].text}
             tooltip={workflows[workflowName].inputs['concatenate_reads_only'].tooltip}
-            options={workflows[workflowName].inputs['concatenate_reads_only'].options}
-            defaultValue={form.inputs['concatenate_reads_only'].value}
+            defaultValue={
+              workflows[workflowName].inputs['concatenate_reads_only']['switcher'].defaultValue
+            }
+            trueText={workflows[workflowName].inputs['concatenate_reads_only']['switcher'].trueText}
+            falseText={
+              workflows[workflowName].inputs['concatenate_reads_only']['switcher'].falseText
+            }
           />
           <br></br>
           <IntegerInput
@@ -445,6 +467,15 @@ export const AmpIllumina = (props) => {
             min={workflows[workflowName].inputs['library_cutoff']['rangeInput'].min}
             max={workflows[workflowName].inputs['library_cutoff']['rangeInput'].max}
             step={workflows[workflowName].inputs['library_cutoff']['rangeInput'].step}
+          />
+          <br></br>
+          <OptionSelector
+            name={'force_single_end'}
+            setParams={setOption}
+            text={workflows[workflowName].inputs['force_single_end'].text}
+            tooltip={workflows[workflowName].inputs['force_single_end'].tooltip}
+            options={workflows[workflowName].inputs['force_single_end'].options}
+            defaultValue={form.inputs['force_single_end'].value}
           />
           <br></br>
         </CardBody>
