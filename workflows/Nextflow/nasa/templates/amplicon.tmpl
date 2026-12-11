@@ -1,35 +1,56 @@
-
+outputDir="<%= projOutdir %>/workflow_output"
 workDir="<%= nextflowOutDir %>/work"
+plugins {
+  id 'nf-schema@2.8.0'
+}
 //***************************************** Global parameters *******************************************//
 params {
-    assay_suffix   = "_GLAmpSeq"
-    output_prefix = ""
+    dp_tools_plugin = null
+    api_url = "https://visualization.osdr.nasa.gov/biodata/api/v2/dataset/*/"
+
+    assay_suffix   = <% if(typeof assay_suffix !== 'undefined') { %>"<%= assay_suffix %>"<% } else { %>"_GLAmpSeq"<%} %>
+    output_prefix = <% if(typeof output_prefix !== 'undefined') { %>"<%= output_prefix %>"<% } else { %>""<%} %>
+    prepend_target_region = false // Use target_region as the <tech_type> filename label.
+
+    outdir = "<%= projOutdir %>/workflow_output"
 
     // Mandatory parameters 
     target_region = <% if(typeof target_region !== 'undefined') { %>"<%= target_region %>"<% } else { %>"16S"<%} %> // "16S", "18S", "ITS"
-    raw_R1_suffix = "_R1_raw.fastq.gz"
-    raw_R2_suffix = "_R2_raw.fastq.gz"
-    trim_primers  = <% if(typeof trim_primers !== 'undefined') { %>"<%= trim_primers %>"<% } else { %>"TRUE"<%} %> // "TRUE" or "FALSE"
+    trim_primers  = <% if(typeof trim_primers !== 'undefined') { %><%= trim_primers %><% } else { %>true<%} %> // true/false
+
+    // Input options
+    //Mandatory parameters if using GLDS or OSD accession as input
+    accession = <% if(typeof accession !== 'undefined') { %>"<%= accession %>"<% } else { %>null<%} %>
     
 
     // -------- Required only if --accession is false ---------------//
     // A 4-column (single-end) or 5-column (paired-end) input csv file with the following headers ( sample_id, forward, [reverse,] paired, groups)
-    input_file = <% if(typeof input_file !== 'undefined') { %>"<%= input_file %>"<% } else { %>null<%} %>
+    input_file = <% if(typeof input_file !== 'undefined' && input_file!==null) { %>"<%= input_file %>"<% } else { %>null<%} %>
 
+    isa_archive = null
+    specify_runsheet = null
+
+    // Debugging input options
+    limit_samples_to = null
+    force_single_end = <% if(typeof force_single_end !== 'undefined') { %>"<%= force_single_end %>"<% } else { %>null<%} %>
+    
     // Cutadapt parameters
     min_cutadapt_len    = <% if(typeof min_cutadapt_len !== 'undefined') { %><%= min_cutadapt_len %><% } else { %>130<%} %>
-    primers_linked      = <% if(typeof primers_linked !== 'undefined') { %>"<%= primers_linked %>"<% } else { %>"TRUE"<%} %>
-    discard_untrimmed   = <% if(typeof discard_untrimmed !== 'undefined') { %>"<%= discard_untrimmed %>"<% } else { %>"TRUE"<%} %>
-    anchored_primers    = <% if(typeof anchored_primers !== 'undefined') { %>"<%= anchored_primers %>"<% } else { %>"TRUE"<%} %>
-    F_primer            = <% if(typeof F_primer !== 'undefined') { %>"<%= F_primer %>"<% } else { %>null<%} %>
-    R_primer            = <% if(typeof R_primer !== 'undefined') { %>"<%= R_primer %>"<% } else { %>null<%} %>
+    primers_linked      = <% if(typeof primers_linked !== 'undefined') { %><%= primers_linked %><% } else { %>true<%} %>
+    discard_untrimmed   = <% if(typeof discard_untrimmed !== 'undefined') { %><%= discard_untrimmed %><% } else { %>true<%} %>
+    anchored_primers    = <% if(typeof anchored_primers !== 'undefined') { %><%= anchored_primers %><% } else { %>true<%} %>
+    F_primer            = <% if(typeof F_primer !== 'undefined' && F_primer !== "") { %>"<%= F_primer %>"<% } else { %>null<%} %>
+    R_primer            = <% if(typeof R_primer !== 'undefined' && R_primer !== "") { %>"<%= R_primer %>"<% } else { %>null<%} %>
 
     // Dada2 parameters
     left_trunc     = <% if(typeof left_trunc !== 'undefined') { %><%= left_trunc %><% } else { %>0<%} %>
     right_trunc    = <% if(typeof right_trunc !== 'undefined') { %><%= right_trunc %><% } else { %>0<%} %>
     left_maxEE     = <% if(typeof left_maxEE !== 'undefined') { %><%= left_maxEE %><% } else { %>1<%} %>
     right_maxEE    = <% if(typeof right_maxEE !== 'undefined') { %><%= right_maxEE %><% } else { %>1<%} %>
-    concatenate_reads_only = <% if(typeof concatenate_reads_only !== 'undefined') { %>"<%= concatenate_reads_only %>"<% } else { %>"FALSE"<%} %>
+    concatenate_reads_only = <% if(typeof concatenate_reads_only !== 'undefined') { %><%= concatenate_reads_only %><%  } else { %>false<%} %>
+
+    // Minimum desired sample rarefaction depth for diversity analysis
+    rarefaction_depth  =  <% if(typeof rarefaction_depth !== 'undefined') { %><%= rarefaction_depth %><% } else { %>500<%} %>
 
     // If using conda environments specify their locations so new ones won't be created
     // Specify the paths to existing conda environments (/path/to/envs/cutadapt)
@@ -42,19 +63,7 @@ params {
     conda_R                = null     // /path/to/envs/R
     conda_zip              = null     // /path/to/envs/zip
 
-
-    // Mandatory parameters if using GLDS or OSD accession as input
-    accession = <% if(typeof accession !== 'undefined') { %>"<%= accession %>"<% } else { %>null<%} %>
-
-    assay_suffix   = <% if(typeof assay_suffix !== 'undefined') { %>"<%= assay_suffix %>"<% } else { %>"_GLAmpSeq"<%} %>
-    output_prefix = <% if(typeof output_prefix !== 'undefined') { %>"<%= output_prefix %>"<% } else { %>""<%} %>
     publishDir_mode = "copy" // "link", "copy"
-
-    // Suffixes
-    primer_trimmed_R1_suffix = "_R1_trimmed.fastq.gz"
-    primer_trimmed_R2_suffix = "_R2_trimmed.fastq.gz"
-    filtered_R1_suffix       = "_R1_filtered.fastq.gz"
-    filtered_R2_suffix       = "_R2_filtered.fastq.gz"
 
     // Directories
     outdir              = "<%= projOutdir %>"
@@ -79,8 +88,6 @@ params {
     prevalence_cutoff  = <% if(typeof prevalence_cutoff !== 'undefined') { %><%= prevalence_cutoff %><% } else { %>0.0<%} %> // a fraction between 0 and 1 that represents the prevalance in percentage of taxa to be retained
     library_cutoff     = <% if(typeof library_cutoff !== 'undefined') { %><%= library_cutoff %><% } else { %>0<%} %> // Samples with library sizes less than this number will be excluded in the analysis
  
-    // Minimum desired sample rarefaction depth for diversity analysis
-    rarefaction_depth  =  <% if(typeof rarefaction_depth !== 'undefined') { %><%= rarefaction_depth %><% } else { %>500<%} %>
  
     errorStrategy  = "terminate"
     debug          = false // set to true if you'd like to see the values of your set parameters
@@ -149,7 +156,7 @@ executor.queueSize = 20
 process {
 
     //******************* Default process settings ************************//
-    errorStrategy = { params.errorStrategy ? params.errorStrategy : "ignore" } 
+    errorStrategy = { params.errorStrategy ? params.errorStrategy : "ignore" }
     maxRetries = 2
     cpus = 2
     memory = "5 GB"
@@ -157,40 +164,33 @@ process {
   //debug = true  // uncomment to see what is being emitted to the standard output
 
 //************************* Accession runsheet and input file retrieval  **************************************//
-    withName: GET_RUNSHEET {
+    withName: 'GET_ACCESSIONS|FETCH_ISA|ISA_TO_RUNSHEET|SELECT_RUNSHEET' {
                   conda = {params.conda_dp_tools ? params.conda_dp_tools : "${projectDir}/envs/dp_tools.yaml"}
                   container = "quay.io/nasa_genelab/dp_tools:1.3.8"
-                  publishDir = [path: params.genelab_dir, mode: params.publishDir_mode]
             }
+
 //********************************** Raw read staging ********************************************//
-        withName: COPY_READS {
+    withName: COPY_READS {
                   maxRetries = 3
                   errorStrategy = 'retry'
-                  publishDir = [path: params.raw_reads_dir, mode: params.publishDir_mode]
             }
-        withName: 'COPY_REMOTE_READS|DOWNLOAD_DATABASE' {
+    withName: 'COPY_REMOTE_READS|DOWNLOAD_DATABASE' {
                   conda = {params.conda_wget ? params.conda_wget : "${projectDir}/envs/wget.yaml"}
                   container = "quay.io/nasa_genelab/wget:1.21.4"
                   maxRetries = 3
                   maxForks = 5
                   errorStrategy = 'retry'
-                  publishDir = [path: params.raw_reads_dir, mode: params.publishDir_mode]
-    }
-            
+            }
 
-//********************************** Read quality control and assesment ********************************************//
+//********************************** Read quality control and assessment ********************************************//
     withLabel: fastqc {
-                  conda = {params.conda_fastqc ? params.conda_fastqc : "${projectDir}/envs/fastqc.yaml"}
-                  container = "staphb/fastqc:0.12.1"
+                   conda = {params.conda_fastqc ? params.conda_fastqc : "${projectDir}/envs/fastqc.yaml"}
+                   container = "quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0"
             }
 
     withLabel: zip {
                   conda = {params.conda_zip ? params.conda_zip : "${projectDir}/envs/zip.yaml"}
                   container = "quay.io/nasa_genelab/zip:3.0"
-           }
-
-    withName: RAW_FASTQC {                  
-                  publishDir = [path: params.raw_reads_dir, mode: params.publishDir_mode]
             }
 
     withName: "RAW_MULTIQC|FILTERED_MULTIQC" {
@@ -198,35 +198,18 @@ process {
                   container = "quay.io/biocontainers/multiqc:1.27.1--pyhdfd78af_0"
             }
 
-    withName: "ZIP_MULTIQC_RAW|ZIP_MULTIQC_FILTERED" {
-                  publishDir = [path: params.fastqc_out_dir, mode: params.publishDir_mode]
-            }
-
     withName: "CUTADAPT|COMBINE_CUTADAPT_LOGS_AND_SUMMARIZE" {
                   conda = {params.conda_cutadapt ?  params.conda_cutadapt : "${projectDir}/envs/cutadapt.yaml"}
                   container = "quay.io/biocontainers/cutadapt:5.0--py39hbcbf7aa_0"
                   memory = "10 GB"
-                  publishDir = [path: params.trimmed_reads_dir, mode: params.publishDir_mode]
             }
-           
-    withName: FILTERED_FASTQC {
-                  publishDir = [path: params.filtered_reads_dir, mode: params.publishDir_mode ]
-            } 
 
 //********************************** ASV table creation ********************************************//
-    withName: "RUN_R_TRIM|RUN_R_NOTRIM" {
+    withName: "RUN_DADA2" {
                   conda = {params.conda_R ?  params.conda_R : "${projectDir}/envs/R.yaml"}
                   container = "quay.io/nasa_genelab/r-dada-decipher-biomformat:1.1"
                   memory = "20 GB"
-                  cpus = 10 
-                  publishDir = [[path: params.filtered_reads_dir, pattern: "Filtered_Sequence_Data/*",
-                                mode: params.publishDir_mode, saveAs: { fn -> fn.substring(fn.lastIndexOf('/')+1) } ],
-                                [path: params.final_outputs_dir , pattern: "final_outputs/*.{tsv,biom,fasta}",
-                                mode: params.publishDir_mode, saveAs: { fn -> fn.substring(fn.lastIndexOf('/')+1)} ]] 
-          }
-
-    withName: ZIP_BIOM {
-                  publishDir = [path: "${params.final_outputs_dir}${params.output_prefix}", mode: params.publishDir_mode]
+                  cpus = 10
             }
 
 //********************************** Diversity and differential abundance testing ********************************************//
@@ -234,15 +217,13 @@ process {
                   conda = {params.conda_diversity ? params.conda_diversity : "${projectDir}/envs/diversity.yaml"}
                   container = "quay.io/nasa_genelab/r-diversity:1.1"
                   cpus = 5
-                  memory = "10 GB"
-                  publishDir = [path: "${params.final_outputs_dir}${params.output_prefix}", mode: params.publishDir_mode]
-           }
-
-    withName: SOFTWARE_VERSIONS {
-                  publishDir = [path: params.metadata_dir, mode: params.publishDir_mode]
-            }
+                  errorStrategy = { task.exitStatus in [140, Integer.MAX_VALUE] ? 'retry' : 'terminate' }
+                  maxRetries = 4
+                  memory = { task.attempt == 1 ? 10.GB : 32.GB * (task.attempt - 1) }
+                  }
 
 }
+
 
 
 /*****************************************************************************
